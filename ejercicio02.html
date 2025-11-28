@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EJERCICIO 02</title>
+  </head>
+  <body>
+    <h1>
+      Crea una función que calcule la diferencia entre el número más grande y el
+      más pequeño en un arreglo de números. 
+      let numeros = [3, 7, 1, 9, 4]
+    </h1>
+    <script>
+        function diferenciaMaxMin(arr) {
+            if (arr.length === 0) {
+            return 0; // Si el arreglo está vacío, la diferencia es 0
+            }
+            let max = Math.max(...arr);
+            let min = Math.min(...arr);
+            return max - min;
+        }
+    
+        const numeros = [3, 7, 1, 9, 4];
+        const diferencia = diferenciaMaxMin(numeros);
+        alert("La diferencia entre el número más grande y el más pequeño es: " + diferencia);
+        console.log("La diferencia entre el número más grande y el más pequeño es: " + diferencia);
+    </script>
+  </body>
+</html>

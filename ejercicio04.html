@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EJERCICIO 04</title>
+  </head>
+  <body>
+    <h1>
+      En un sistema de autenticación de usuarios, se requiere verificar si las
+      credenciales ingresadas coinciden con las almacenadas. Si son correctas,
+      el usuario obtiene acceso; si no, debe intentar de nuevo hasta un máximo
+      de 3 intentos
+    </h1>
+    <h5>
+      const usuariosRegistrados = [ { usuario: "admin", contrasena: "1234" }, {
+      usuario: "user", contrasena: "abcd" } ]
+    </h5>
+    <script>
+        const usuariosRegistrados = [
+            { usuario: "admin", contrasena: "1234" },
+            { usuario: "user", contrasena: "abcd" },
+        ];
+    
+        function autenticar(usuario, contrasena) {
+            for (let i = 0; i < usuariosRegistrados.length; i++) {
+            if (
+                usuariosRegistrados[i].usuario === usuario &&
+                usuariosRegistrados[i].contrasena === contrasena
+            ) {
+                return true;
+            }
+            }
+            return false;
+        }
+    
+        let intentos = 0;
+        const maxIntentos = 3;
+        let accesoConcedido = false;
+    
+        while (intentos < maxIntentos && !accesoConcedido) {
+            const usuarioIngresado = prompt("Ingrese su nombre de usuario:");
+            const contrasenaIngresada = prompt("Ingrese su contraseña:");
+    
+            if (usuarioIngresado === null || contrasenaIngresada === null) {
+            alert("Operación cancelada.");
+            break;
+            }
+    
+            if (autenticar(usuarioIngresado, contrasenaIngresada)) {
+            alert("Acceso concedido. ¡Bienvenido " + usuarioIngresado + "!");
+            console.log("Acceso concedido. ¡Bienvenido " + usuarioIngresado + "!");
+            accesoConcedido = true;
+            } else {
+            intentos++;
+            alert(
+                "Credenciales incorrectas. Intento " +
+                intentos +
+                " de " +
+                maxIntentos +
+                "."
+            );
+            console.log(
+                "Credenciales incorrectas. Intento " +
+                intentos +
+                " de " +
+                maxIntentos +
+                "."
+            );
+            }
+        }
+    
+        if (!accesoConcedido && intentos === maxIntentos) {
+            alert("Número máximo de intentos alcanzado. Acceso denegado.");
+            console.log("Número máximo de intentos alcanzado. Acceso denegado.");
+        }
+    </script>
+  </body>
+</html>

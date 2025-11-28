@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EJERCICIO 10</title>
+  </head>
+  <body>
+    <h1>
+      El sistema debe verificar si el código de promoción ingresado es válido.
+      Los códigos válidos son: "PROMO10", "DESCUENTO20", y "AHORRO30".
+    </h1>
+    <script>
+      function esCodigoPromocionValido(codigo) {
+        const codigosValidos = ["PROMO10", "DESCUENTO20", "AHORRO30"];
+        return codigosValidos.includes(codigo);
+      }
+
+      const entrada = prompt("Introduce el código de promoción:");
+      if (entrada === null) {
+        alert("Operación cancelada.");
+      } else {
+        const codigo = entrada.trim().toUpperCase();
+        if (esCodigoPromocionValido(codigo)) {
+          alert("El código de promoción es válido.");
+          console.log("El código de promoción es válido.");
+        } else {
+          alert("El código de promoción no es válido.");
+          console.log("El código de promoción no es válido.");
+        }
+      }
+    </script>
+  </body>
+</html>

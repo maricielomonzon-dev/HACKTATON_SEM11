@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EJERCICIO 09</title>
+  </head>
+  <body>
+    <h1>
+      Un sistema de reservas en línea para un hotel necesita verificar si hay
+      habitaciones disponibles en el rango de fechas proporcionado por el
+      usuario.
+    </h1>
+    <h5>
+      let habitacionesDisponibles = [ { numero: 101, disponible: true }, {
+      numero: 102, disponible: false }, { numero: 103, disponible: true }, ];
+    </h5>
+    <script>
+        function hayHabitacionesDisponibles(habitaciones, fechaInicio, fechaFin) {
+            return habitaciones.some((habitacion) => habitacion.disponible);
+        }
+    
+        const habitacionesDisponibles = [
+            { numero: 101, disponible: true },
+            { numero: 102, disponible: false },
+            { numero: 103, disponible: true },
+        ];
+    
+        const entradaInicio = prompt(
+            "Introduce la fecha de inicio de la reserva (YYYY-MM-DD):"
+        );
+        const entradaFin = prompt(
+            "Introduce la fecha de fin de la reserva (YYYY-MM-DD):"
+        );
+    
+        if (entradaInicio === null || entradaFin === null) {
+            alert("Operación cancelada.");
+        } else {
+            const fechaInicio = new Date(entradaInicio);
+            const fechaFin = new Date(entradaFin);
+    
+            if (isNaN(fechaInicio) || isNaN(fechaFin) || fechaInicio >= fechaFin) {
+            alert("Por favor ingresa fechas válidas.");
+            } else {
+            if (
+                hayHabitacionesDisponibles(
+                habitacionesDisponibles,
+                fechaInicio,
+                fechaFin
+                )
+            ) {
+                alert("Hay habitaciones disponibles en las fechas seleccionadas.");
+                console.log(
+                "Hay habitaciones disponibles en las fechas seleccionadas."
+                );
+            } else {
+                alert("No hay habitaciones disponibles en las fechas seleccionadas.");
+                console.log(
+                "No hay habitaciones disponibles en las fechas seleccionadas."
+                );
+            }
+            }
+        }
+    </script>
+  </body>
+</html>

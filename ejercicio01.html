@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EJERCICIO 01</title>
+  </head>
+  <body>
+    <h1>
+      Dado un número, crea una función que verifique si es primo. Un número es
+      primo si es mayor que 1 y no tiene divisores aparte de 1 y él mismo.
+    </h1>
+    <script>
+      function esPrimo(numero) {
+        if (numero <= 1) {
+          return false;
+        }
+        for (let i = 2; i <= Math.sqrt(numero); i++) {
+          if (numero % i === 0) {
+            return false;
+          }
+        }
+        return true;
+      }
+
+      const entrada = prompt("Introduce un número entero:");
+      if (entrada === null) {
+        alert("Operación cancelada.");
+      } else {
+        const numero = parseInt(entrada, 10);
+        if (isNaN(numero)) {
+          alert("Por favor ingresa un número entero válido.");
+        } else {
+          if (esPrimo(numero)) {
+            alert(numero + " es un número primo.");
+            console.log(`${numero} es un número primo.`);
+          } else {
+            alert(numero + " no es un número primo.");
+            console.log(`${numero} no es un número primo.`);
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EJERCICIO 06</title>
+  </head>
+  <body>
+    <h1>
+      En un restaurante, los pedidos se gestionan a través de un sistema en
+      línea. Cada cliente realiza un pedido que contiene múltiples platos. Cada
+      plato tiene un nombre y un precio. El sistema necesita calcular el total
+      del pedido sumando el precio de todos los platos solicitados y aplicar un
+      descuento del 15% si el total supera los $100. Si el total es menor o
+      igual a $100, no se aplica ningún descuento.
+    </h1>
+    <h5>
+      let pedido = [ { nombre: "Pizza", precio: 40 }, { nombre: "Pasta", precio:
+      50 }, { nombre: "Ensalada", precio: 20 } ];
+    </h5>
+    <script>
+        function calcularTotalConDescuento(pedido) {
+            let total = 0;
+            for (let i = 0; i < pedido.length; i++) {
+            total += pedido[i].precio;
+            }
+            if (total > 100) {
+            total *= 0.85; // Aplicar descuento del 15%
+            }
+            return total;
+        }
+    
+        let pedido = [
+            { nombre: "Pizza", precio: 40 },
+            { nombre: "Pasta", precio: 50 },
+            { nombre: "Ensalada", precio: 20 },
+        ];
+    
+        const totalConDescuento = calcularTotalConDescuento(pedido);
+        console.log(
+            `El total del pedido con descuento (si aplica) es: $${totalConDescuento.toFixed(
+            2
+            )}`
+        );
+    </script>
+  </body>
+</html>

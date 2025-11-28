@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EJERCICIO 08</title>
+  </head>
+  <body>
+    <h1>
+      El sistema necesita validar si una contraseña es segura. Para que la
+      contraseña sea válida, debe tener al menos 8 caracteres, contener al menos
+      una letra mayúscula y al menos un número.
+    </h1>
+    <h5>Se solicitará la contraseña mediante un prompt.</h5>
+    <script>
+      function esContraseñaSegura(contraseña) {
+        const tieneLongitudMinima = contraseña.length >= 8;
+        const tieneMayuscula = /[A-Z]/.test(contraseña);
+        const tieneNumero = /[0-9]/.test(contraseña);
+        return tieneLongitudMinima && tieneMayuscula && tieneNumero;
+      }
+
+      const entrada = prompt("Introduce la contraseña:");
+      if (entrada === null) {
+        alert("Operación cancelada.");
+      } else {
+        const contraseña = entrada;
+        if (esContraseñaSegura(contraseña)) {
+          alert("La contraseña es segura.");
+          console.log("La contraseña es segura.");
+        } else {
+          alert("La contraseña no es segura.");
+          console.log("La contraseña no es segura.");
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EJERCICIO 07</title>
+  </head>
+  <body>
+    <h1>
+      En una sala de seguridad, se permite el acceso solo a los empleados que
+      hayan autenticado correctamente. El sistema de acceso recibe una
+      contraseña y debe verificar si coincide con las contraseñas almacenadas en
+      el sistema. Sin embargo, los empleados tienen hasta 3 intentos antes de
+      que su acceso sea bloqueado por seguridad.
+    </h1>
+    <h5>let contraseñasValidas = ["admin123", "empleado456", "jefe789"]</h5>
+    <script>
+      const contraseñasValidas = ["admin123", "empleado456", "jefe789"];
+      let intentos = 0;
+      const maxIntentos = 3;
+      let accesoConcedido = false;
+
+      while (intentos < maxIntentos && !accesoConcedido) {
+        const entrada = prompt("Introduce tu contraseña:");
+
+        if (entrada === null) {
+          alert("Operación cancelada.");
+          break;
+        }
+
+        if (contraseñasValidas.includes(entrada)) {
+          alert("Acceso concedido. Bienvenido.");
+          console.log("Acceso concedido. Bienvenido.");
+          accesoConcedido = true;
+        } else {
+          intentos++;
+          if (intentos < maxIntentos) {
+            alert(
+              `Contraseña incorrecta. Te quedan ${
+                maxIntentos - intentos
+              } intentos.`
+            );
+            console.log(
+              `Contraseña incorrecta. Te quedan ${
+                maxIntentos - intentos
+              } intentos.`
+            );
+          } else {
+            alert("Acceso bloqueado por seguridad.");
+            console.log("Acceso bloqueado por seguridad.");
+          }
+        }
+      }
+    </script>
+  </body>
+</html>
